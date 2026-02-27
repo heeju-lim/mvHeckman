@@ -1,0 +1,30 @@
+Package: mvHeckman
+Type: Package
+Title: Multiple Heckman Selection Model
+Version: 0.1.0
+Author: 
+    Heeju Lim [aut, cre],
+    Carlos A. R. Diniz [aut],
+    Ofer Harel [aut],
+    Victor H. Lachos [aut]
+Authors@R: c(
+  person("Heeju", "Lim", email = "heeju.lim@uconn.edu", role = c("aut", "cre")),
+  person("Carlos A. R.", "Diniz", email = "dcad@ufscar.br", role = c("aut")),
+  person("Ofer", "Harel", email = "ofer.harel@uconn.edu", role = c("aut")),
+  person("Victor H.", "Lachos", email = "hlachos@uconn.edu", role = c("aut")))
+Maintainer: Heeju Lim <heeju.lim@uconn.edu>
+Description: Tools for simulating and fitting multiple Heckman selection models. The package provides EM-based inference for joint modeling of multiple responses.
+License: GPL-3
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends: R (>= 4.0.0)
+Imports:
+    Matrix,
+    LaplacesDemon,
+    matrixNormal,
+    MomTrunc,
+    mnormt,
+    stats
+URL: https://github.com/heeju-lim/mvHeckman
