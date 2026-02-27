@@ -1,0 +1,110 @@
+---
+title: "mvHeckman"
+output: github_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## mvHeckman
+
+An R package for estimating multivariate Heckman selection models under matrix-variate normal distributions.
+
+
+## Installation
+
+You can install mvHeckman from GitHub with:
+
+```r
+remotes::install_github("heeju-lim/mvHeckman")
+```
+
+## Basic Features mvHeckman()
+
+The package contains main function named mvHeckman() for R response variables and n samples.
+
+``` r
+ fit <- mvHeckman(
+   cdata     = prep$cdata,
+   X.c       = X.c,
+   X.list    = X.list,
+   cc        = prep$cc,
+   LS        = prep$LS,
+   precision = 1e-3,
+   MaxIter   = 10
+ )
+
+```
+
+- cdata 3D array (2 x R x n): observed data (use 0 where missing).
+- X.c 3D array (2 x (p+q) x n): concatenated block design (from build_design).
+- X.list list of length R: per-response 3D design blocks \eqn{(2 \times (p_r+q_r)\times n)}.
+- cc 3D array (2 x R x n): 1 if censored/missing, 0 if observed.
+- LS 3D array (2 x R x n): upper limits for interval censoring.
+- precision Convergence tolerance for the Aitken-accelerated loglik.
+- MaxIter Max number of EM iterations.
+
+
+## Example
+
+This is a basic example which shows you how to fit the multiple Heckman Model.
+
+```{r example1, out.width='70%', fig.align="center", message=FALSE, warning=FALSE}
+library(mvHeckman)
+library(AER)
+
+ data("PSID1976")
+ ## Selection indicator
+ cc <- ifelse(PSID1976$participation == "yes", 1, 0)
+
+ ## Raw variables
+ education  <- PSID1976$education
+ heducation <- PSID1976$heducation
+ city       <- ifelse(PSID1976$city == "yes", 1, 0)
+ youngkids  <- PSID1976$youngkids
+ tax        <- PSID1976$tax
+
+ ## Multivariate responses (log-transformed, 0 if censored)
+ y_wage  <- ifelse(PSID1976$wage  > 0, log(PSID1976$wage), 0)
+ y_hour <- ifelse(PSID1976$hour > 0, log(PSID1976$hour), 0)
+
+ ## Build multivariate response array
+ Ylist <- list(y_wage, y_hour)
+ Y     <- build_response(Ylist)
+
+ ## Prepare data for the EM algorithm
+ prep <- build_setup(Y)
+
+ ## Design matrices
+ x1 <- cbind(1, education, city)
+ w1 <- cbind(1, education, city, youngkids, tax)
+
+ x2 <- cbind(1, heducation, city)
+ w2 <- cbind(1, heducation, city, youngkids, tax)
+
+ x_list <- list(x1, x2)
+ w_list <- list(w1, w2)
+
+ design <- build_design(x_list, w_list)
+ X.c    <- design$X.c
+ X.list <- design$X.list
+
+ ## Fit the multivariate Heckman model (reduced iterations for speed)
+ fit <- mvHeckman(
+   cdata     = prep$cdata,
+   X.c       = X.c,
+   X.list    = X.list,
+   cc        = prep$cc,
+   LS        = prep$LS,
+   precision = 1e-3,
+   MaxIter   = 1
+ )
+
+ ## Print estimated Beta blocks and covariance matrices
+ fit$Beta
+ fit$Sigma
+ fit$Psi
+```
+
+

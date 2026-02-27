@@ -6,9 +6,9 @@
 #' Constructs per-response 3D blocks
 #'
 #'
-#' @param x_list A list of covariate vectors for the outcome equation.
+#' @param x_list A list of covariate vectors for the outcome equation. \eqn{p = \sum_{r=1}^{R} p_r}
 #'
-#' @param w_list A list of covariate vectors for the selection equation.
+#' @param w_list A list of covariate vectors for the selection equation. \eqn{q = \sum_{r=1}^{R} q_r}
 #'
 #' @return A list with the following components:
 #' \describe{
