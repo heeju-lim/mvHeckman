@@ -226,7 +226,7 @@ mvHeckman<-function(cdata, X.c, X.list, cc, LS, precision=0.0000001, MaxIter=50)
     }
 
     Psi <- suma2/(p*n)
-    Psi<-  cov2cor (Psi)
+    Psi<-  cov2cor(Psi)
 
     #Ephi<-optimize(LoglikPhi, c(0.0001,0.999), tol = 0.0000000001, maximum = TRUE, L1,Sigma, q)
     #phi<-Ephi$maximum
