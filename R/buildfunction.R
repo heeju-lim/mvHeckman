@@ -6,9 +6,9 @@
 #' Constructs per-response 3D blocks
 #'
 #'
-#' @param x_list A list of covariate vectors for the outcome equation. \eqn{p = \sum_{r=1}^{R} p_r}
+#' @param x_list A list of covariate matrices for the outcome equation.
 #'
-#' @param w_list A list of covariate vectors for the selection equation. \eqn{q = \sum_{r=1}^{R} q_r}
+#' @param w_list A list of covariate matrices for the selection equation.
 #'
 #' @return A list with the following components:
 #' \describe{
@@ -66,9 +66,9 @@ build_design <- function(x_list, w_list) {
 # =============================
 #' Construct a block-diagonal coefficient matrix by columns
 #'
-#' @param beta_list A list of true parameter vectors for outcome equation
+#' @param beta_list A list of the true parameter vectors for outcome equation
 #'
-#' @param gamma_list A list of true parameter vectors for selection equation
+#' @param gamma_list A list of the true parameter vectors for selection equation
 #'
 #' @return A block-diagonal \eqn{(p+q) \times R} matrix for the \eqn{R} responses
 #'   containing the stacked coefficient vectors,

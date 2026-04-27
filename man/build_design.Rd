@@ -7,9 +7,9 @@
 build_design(x_list, w_list)
 }
 \arguments{
-\item{x_list}{A list of covariate vectors for the outcome equation.}
+\item{x_list}{A list of covariate matrices for the outcome equation.}
 
-\item{w_list}{A list of covariate vectors for the selection equation.}
+\item{w_list}{A list of covariate matrices for the selection equation.}
 }
 \value{
 A list with the following components:

@@ -26,7 +26,7 @@ A list with component:
 \item{Y}{An array of shape \code{(2, R, n)} containing the generated data.}
 }
 \description{
-\code{GeraHeckmanMulti()} generates a random sample from the multivariate
+\code{GeraHeckmanMulti()} generates a random sample from the multiple
 Heckman selection model.
 }
 \examples{

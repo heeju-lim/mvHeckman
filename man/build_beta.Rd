@@ -7,9 +7,9 @@
 build_beta(beta_list, gamma_list)
 }
 \arguments{
-\item{beta_list}{A list of true parameter vectors for outcome equation}
+\item{beta_list}{A list of the true parameter vectors for outcome equation}
 
-\item{gamma_list}{A list of true parameter vectors for selection equation}
+\item{gamma_list}{A list of the true parameter vectors for selection equation}
 }
 \value{
 A block-diagonal \eqn{(p+q) \times R} matrix for the \eqn{R} responses
